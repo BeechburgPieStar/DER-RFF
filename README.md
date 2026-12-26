@@ -1,6 +1,6 @@
-# HyperRFF: Hyperbolic Prototype Learning for Open-Set RF Fingerprint Identification
+# Hyperbolic Prototype Learning with Dual-Evidence Rejection for Open-Set RF Fingerprinting
 
-PyTorch implementation of **HyperRFF** (Xinyang Da, Yu Wang), submitted to *IEEE Communications Letters* (under review).
+The PyTorch implementation of HyperRFF (Xinyang Da, Yu Wang) will be publicly available upon acceptance of the paper in IEEE Wireless Communications Letters.
 
 ## Introduction
 
@@ -80,9 +80,8 @@ If you find this work useful, please cite:
 
 ```bibtex
 @article{da2026hyperrff,
-  title   = {HyperRFF: Hyperbolic Prototype Learning for Open-Set RF Fingerprint Identification},
+  title   = {Hyperbolic Prototype Learning with Dual-Evidence Rejection for Open-Set RF Fingerprinting},
   author  = {Da, Xinyang and Wang, Yu},
-  journal = {IEEE Communications Letters},
   note    = {under review},
   year    = {2026}
 }
