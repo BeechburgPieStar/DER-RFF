@@ -1,22 +1,26 @@
-# Hyperbolic Prototype Learning with Dual-Evidence Rejection for Open-Set RF Fingerprinting
+# Open-Set Radio Frequency Fingerprinting via Dual-Evidence Rejection
 
-The PyTorch implementation of HyperRFF (Xinyang Da, Yu Wang) will be publicly available upon acceptance of the paper in IEEE Wireless Communications Letters.
+The PyTorch implementation of DER-RFF (Xinyang Da, Yu Wang) will be publicly available upon acceptance of the paper in IEEE Wireless Communications Letters.
 
 ## Introduction
 
-Radio frequency fingerprint (RFF) identification in the open world must classify known emitters and reject emitters never seen during training. HyperRFF addresses this with three components:
+Open-set radio frequency fingerprinting (RFF) aims to identify known emitters while rejecting previously unseen ones. Depending on their locations in the feature space, unknown samples may be better detected by their distance to a known class or by their relative proximity to competing classes. However, the more reliable criterion is difficult to determine without access to unknown samples during training.
 
-- **Hyperbolic prototype learning.** Features are mapped onto a Lorentz hyperboloid and trained against fixed, equiangular class prototypes. The geodesic radius is preserved, so it carries information about known versus unknown samples.
-- **Single- and multi-prototype inference.** One trained network supports two inference modes, with no retraining:
-  - **HyperRFF-SP** scores samples with the global prototype of each class;
-  - **HyperRFF-MP** scores samples with local prototypes selected from real training samples.
-- **Hybrid EVT rejection.** An *Absolute* score (distance to the predicted class) and a *Competition* score (distance ratio to the nearest competing class) are each modeled with extreme value theory and then fused. The rejection threshold is calibrated on known validation data only.
+We propose **Dual-Evidence Rejection (DER)**, an open-set RFF method that jointly exploits both types of evidence. DER consists of three main components:
+
+- **Hyperbolic prototype learning.** Signal features are mapped to the Lorentz model of hyperbolic space, where fixed, equidistant simplex prototypes serve as class anchors for representation learning and candidate-class prediction.
+- **Single- and multi-prototype representations.** A single trained network supports two variants without retraining:
+  - **DER-SP** uses one fixed global prototype per class.
+  - **DER-MP** uses multiple local prototypes selected from correctly classified training samples.
+- **Evidence calibration and fusion.** Class-matching distance and inter-class competition are calibrated to a common probabilistic scale using empirical distributions and extreme value theory (EVT). The calibrated evidence is fused through a weighted geometric mean into a single acceptance score. The rejection threshold is determined using only known validation samples.
+
+Experiments on **ADS-B** and **WiSig-ManyTx** demonstrate that DER improves the mean AUROC over the strongest baseline by up to 2.01 and 2.09 percentage points, respectively. Equal-weight fusion consistently achieves near-optimal performance across both datasets without requiring prior selection of either rejection criterion.
 
 ## Code Structure
 
 ```text
-HyperRFF/
-├── HyperRFF_ADSB_opensource/        # ADS-B: 40 known / 10 unknown aircraft
+DER-RFF/
+├── ADSB_opensource/        # ADS-B: 40 known / 10 unknown aircraft
 │   ├── main.py                      # configuration, training, testing, summary
 │   ├── requirements.txt
 │   └── utils/
@@ -27,45 +31,19 @@ HyperRFF/
 │       ├── evt.py                   # hybrid EVT and threshold calibration
 │       ├── open_set_metrics.py      # evaluation metrics
 │       └── common.py                # seeding, data loaders, checkpoints
-└── HyperRFF_ManyTx_opensource/      # WiSig ManyTx: 40 known / 10 unknown transmitters
+└── ManyTx_opensource/      # WiSig ManyTx: 40 known / 10 unknown transmitters
     └── ...                          # same layout; only dataset.py differs
 ```
 
-## Getting Started
-
-**1. Install**
+## How to run
 
 ```bash
-pip install -r HyperRFF_ADSB_opensource/requirements.txt   # numpy, scipy, scikit-learn, torch
-```
-
-**2. Prepare data**
-
-```text
-HyperRFF_ADSB_opensource/dataset/ADS-B/x_50.npy, y_50.npy
-HyperRFF_ManyTx_opensource/dataset/ManyTx/non_equalized/date1/rx_<name>_data.pkl
-```
-
-**3. Run**
-
-```bash
-cd HyperRFF_ADSB_opensource        # or HyperRFF_ManyTx_opensource
 for s in 2022 2023 2024 2025 2026; do
   python main.py --mode train --seed $s
   python main.py --mode test  --seed $s
 done
 python main.py --mode summary
 ```
-
-What each mode does:
-
-| Mode | What it does |
-|---|---|
-| `train` | Creates the fixed open-set split on first run. Trains the hyperbolic prototype network on known classes and keeps the model with the lowest validation loss. |
-| `test` | Extracts features, then evaluates **HyperRFF-SP** and **HyperRFF-MP**: it fits the hybrid EVT on the known validation set, sets the threshold at 95% known acceptance, and tests on known and unknown emitters. |
-| `summary` | Reports the mean ± std over all tested seeds. |
-
-All hyperparameters are defined in `CONFIG` at the top of `main.py` and are shared by both datasets. Results are saved under `results/` and checkpoints under `checkpoints/`.
 
 ## Acknowledgements
 
