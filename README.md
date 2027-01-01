@@ -1,6 +1,6 @@
 # Open-Set Radio Frequency Fingerprinting via Dual-Evidence Rejection
 
-The PyTorch implementation of DER-RFF (Xinyang Da, Yu Wang) will be publicly available upon acceptance of the paper in IEEE Wireless Communications Letters.
+The PyTorch implementation of DER-RFF will be publicly available upon acceptance of the paper in IEEE Wireless Communications Letters.
 
 ## Introduction
 
@@ -51,19 +51,6 @@ We thank the authors of the following datasets.
 
 - **ADS-B**: Y. Tu *et al.*, "Large-scale real-world radio signal recognition with deep learning," *Chinese Journal of Aeronautics*, 2022.
 - **WiSig ManyTx**: S. Hanna, S. Karunaratne, and D. Cabric, "WiSig: A large-scale WiFi signal dataset for receiver and channel agnostic RF fingerprinting," *IEEE Access*, 2022. [[Download]](https://cores.ee.ucla.edu/downloads/datasets/wisig)
-
-## Citation
-
-If you find this work useful, please cite:
-
-```bibtex
-@article{da2026hyperrff,
-  title   = {Hyperbolic Prototype Learning with Dual-Evidence Rejection for Open-Set RF Fingerprinting},
-  author  = {Da, Xinyang and Wang, Yu},
-  note    = {under review},
-  year    = {2026}
-}
-```
 
 ## License
 
