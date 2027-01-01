@@ -16,35 +16,6 @@ We propose **Dual-Evidence Rejection (DER)**, an open-set RFF method that jointl
 
 Experiments on **ADS-B** and **WiSig-ManyTx** demonstrate that DER improves the mean AUROC over the strongest baseline by up to 2.01 and 2.09 percentage points, respectively. Equal-weight fusion consistently achieves near-optimal performance across both datasets without requiring prior selection of either rejection criterion.
 
-## Code Structure
-
-```text
-DER-RFF/
-├── ADSB_opensource/        # ADS-B: 40 known / 10 unknown aircraft
-│   ├── main.py                      # configuration, training, testing, summary
-│   ├── requirements.txt
-│   └── utils/
-│       ├── dataset.py               # data loading and fixed open-set split
-│       ├── geometry.py              # Lorentz (hyperbolic) operations
-│       ├── model.py                 # CVCNN backbone and prototype model
-│       ├── prototype.py             # local multi-prototype selection
-│       ├── evt.py                   # hybrid EVT and threshold calibration
-│       ├── open_set_metrics.py      # evaluation metrics
-│       └── common.py                # seeding, data loaders, checkpoints
-└── ManyTx_opensource/      # WiSig ManyTx: 40 known / 10 unknown transmitters
-    └── ...                          # same layout; only dataset.py differs
-```
-
-## How to run
-
-```bash
-for s in 2022 2023 2024 2025 2026; do
-  python main.py --mode train --seed $s
-  python main.py --mode test  --seed $s
-done
-python main.py --mode summary
-```
-
 ## Acknowledgements
 
 We thank the authors of the following datasets.
